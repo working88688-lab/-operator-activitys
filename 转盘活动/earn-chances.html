@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!--
+  Figma 节点：478-464
+  https://www.figma.com/design/EuIvIA5mGrRXUS7A164GdB/%E4%B8%87%E6%9C%89%E5%BC%95%E5%8A%9B-%E8%BF%90%E8%90%A5%E9%9C%80%E6%B1%82%E6%B1%87%E6%80%BB?node-id=478-464
+  任务列表：完成任务获取抽奖次数（静态示意）
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0,viewport-fit=cover" />
+    <title>五一转盘 · 获取抽奖机会</title>
+    <link rel="stylesheet" href="assets/css/common.css" />
+    <link rel="stylesheet" href="assets/css/page-earn.css" />
+</head>
+<body>
+    <div class="bg-deco" aria-hidden="true"></div>
+    <div class="app-shell">
+        <main class="page">
+            <p class="page-title">获取抽奖机会</p>
+            <p class="page-sub">完成任务，次数兑好礼</p>
+
+            <div class="earn-summary">
+                <div class="box">
+                    <div class="label">今日已获得次数</div>
+                    <div class="value">2</div>
+                </div>
+                <div class="box">
+                    <div class="label">剩余抽奖次数</div>
+                    <div class="value">3</div>
+                </div>
+            </div>
+
+            <section class="section-card">
+                <h2 class="section-card__title">每日任务</h2>
+
+                <article class="task-item">
+                    <div class="task-ico" aria-hidden="true">📅</div>
+                    <div class="task-body">
+                        <div class="task-title">每日签到</div>
+                        <div class="task-desc">登录活动页即可完成签到</div>
+                        <div class="task-progress"><i style="width:100%"></i></div>
+                    </div>
+                    <div class="task-action">
+                        <button type="button" class="task-btn" disabled>已完成</button>
+                    </div>
+                </article>
+
+                <article class="task-item">
+                    <div class="task-ico">🔗</div>
+                    <div class="task-body">
+                        <div class="task-title">分享活动给好友</div>
+                        <div class="task-desc">分享成功 +1 次（每日上限 3 次）</div>
+                        <div class="task-progress"><i style="width:66%"></i></div>
+                    </div>
+                    <div class="task-action">
+                        <button type="button" class="task-btn secondary">去分享</button>
+                    </div>
+                </article>
+
+                <article class="task-item">
+                    <div class="task-ico">📺</div>
+                    <div class="task-body">
+                        <div class="task-title">观看直播满 10 分钟</div>
+                        <div class="task-desc">当日直播时长累计达标即可领取</div>
+                        <div class="task-progress"><i style="width:40%"></i></div>
+                    </div>
+                    <div class="task-action">
+                        <button type="button" class="task-btn secondary">去看播</button>
+                    </div>
+                </article>
+
+                <article class="task-item">
+                    <div class="task-ico">💬</div>
+                    <div class="task-body">
+                        <div class="task-title">发送指定弹幕</div>
+                        <div class="task-desc">在任意直播间发送「五一快乐」</div>
+                        <div class="task-progress"><i style="width:0%"></i></div>
+                    </div>
+                    <div class="task-action">
+                        <button type="button" class="task-btn secondary">去完成</button>
+                    </div>
+                </article>
+            </section>
+
+            <p class="hint-banner">
+                提示：任务奖励次数与「转盘」页展示同步为静态示意；上线后由运营配置并对接实际任务系统。
+            </p>
+        </main>
+
+        <nav class="bottom-nav" aria-label="活动分页导航">
+            <a href="index.html"><span class="nav-ico">🎡</span>转盘</a>
+            <a href="earn-chances.html" class="active" aria-current="page"><span class="nav-ico">✅</span>赚次数</a>
+            <a href="rules-record.html"><span class="nav-ico">📋</span>规则 / 记录</a>
+        </nav>
+    </div>
+</body>
+</html>

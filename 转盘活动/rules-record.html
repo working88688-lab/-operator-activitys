@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!--
+  Figma 节点：650-179
+  https://www.figma.com/design/EuIvIA5mGrRXUS7A164GdB/%E4%B8%87%E6%9C%89%E5%BC%95%E5%8A%9B-%E8%BF%90%E8%90%A5%E9%9C%80%E6%B1%82%E6%B1%87%E6%80%BB?node-id=650-179
+  活动规则与中奖记录（Tab 切换）
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0,viewport-fit=cover" />
+    <title>五一转盘 · 规则与记录</title>
+    <link rel="stylesheet" href="assets/css/common.css" />
+    <link rel="stylesheet" href="assets/css/page-rules.css" />
+</head>
+<body>
+    <div class="bg-deco" aria-hidden="true"></div>
+    <div class="app-shell">
+        <main class="page">
+            <p class="page-title">活动规则与记录</p>
+            <p class="page-sub">细则说明 · 中奖公示</p>
+
+            <div class="tabs" role="tablist" aria-label="切换规则与记录">
+                <button type="button" class="tab active" role="tab" aria-selected="true" data-panel="rules" id="tabRules">
+                    活动规则
+                </button>
+                <button type="button" class="tab" role="tab" aria-selected="false" data-panel="record" id="tabRecord">
+                    中奖记录
+                </button>
+            </div>
+
+            <section class="section-card tab-panel active" id="panelRules" role="tabpanel" aria-labelledby="tabRules">
+                <div class="rule-block">
+                    <h3>一、活动时间</h3>
+                    <p>2026 年 5 月 1 日 00:00 至 2026 年 5 月 5 日 23:59（以活动页展示为准）。</p>
+
+                    <h3>二、参与方式</h3>
+                    <p>用户在活动期间进入本活动页，消耗「抽奖次数」即可参与转盘；次数可通过页面内任务获得或系统投放（示意文案）。</p>
+
+                    <h3>三、奖品说明</h3>
+                    <p>转盘展示奖品为示意，实际上线以运营配置为准；虚拟奖品一般实时到账，实物奖品需在中奖后按提示填写收货信息。</p>
+
+                    <h3>四、注意事项</h3>
+                    <p>
+                        ① 禁止使用不正当手段刷单或外挂参与，一经发现有权取消中奖资格。<br />
+                        ② 同一设备、账号在风控视为重复时将合并处理。<br />
+                        ③ 本活动解释权归主办方所有。
+                    </p>
+                </div>
+            </section>
+
+            <section class="section-card tab-panel" id="panelRecord" role="tabpanel" aria-labelledby="tabRecord">
+                <table class="record-table">
+                    <thead>
+                        <tr>
+                            <th>时间</th>
+                            <th>奖品</th>
+                            <th>状态</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>05-02 14:32</td>
+                            <td>188 金币</td>
+                            <td>已发放</td>
+                        </tr>
+                        <tr>
+                            <td>05-01 09:18</td>
+                            <td>限定头像框</td>
+                            <td>待领取</td>
+                        </tr>
+                        <tr>
+                            <td>05-01 09:05</td>
+                            <td>谢谢参与</td>
+                            <td>—</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+
+        <nav class="bottom-nav" aria-label="活动分页导航">
+            <a href="index.html"><span class="nav-ico">🎡</span>转盘</a>
+            <a href="earn-chances.html"><span class="nav-ico">✅</span>赚次数</a>
+            <a href="rules-record.html" class="active" aria-current="page"><span class="nav-ico">📋</span>规则 / 记录</a>
+        </nav>
+    </div>
+
+    <script>
+        (function () {
+            var tabs = document.querySelectorAll(".tabs .tab");
+            var panelRules = document.getElementById("panelRules");
+            var panelRecord = document.getElementById("panelRecord");
+
+            function activate(name) {
+                tabs.forEach(function (t) {
+                    var on = t.getAttribute("data-panel") === name;
+                    t.classList.toggle("active", on);
+                    t.setAttribute("aria-selected", on ? "true" : "false");
+                });
+                var showRules = name === "rules";
+                panelRules.classList.toggle("active", showRules);
+                panelRecord.classList.toggle("active", !showRules);
+            }
+
+            tabs.forEach(function (tab) {
+                tab.addEventListener("click", function () {
+                    activate(tab.getAttribute("data-panel"));
+                });
+            });
+            activate("rules");
+        })();
+    </script>
+</body>
+</html>

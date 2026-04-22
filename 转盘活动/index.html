@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<!--
+  Figma 节点：478-93
+  https://www.figma.com/design/EuIvIA5mGrRXUS7A164GdB/%E4%B8%87%E6%9C%89%E5%BC%95%E5%8A%9B-%E8%BF%90%E8%90%A5%E9%9C%80%E6%B1%82%E6%B1%87%E6%80%BB?node-id=478-93
+  转盘主页：抽奖转盘、剩余次数、跑马灯、奖池预览、规则摘要
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0,viewport-fit=cover" />
+    <title>五一转盘 · 幸运抽奖</title>
+    <link rel="stylesheet" href="assets/css/common.css" />
+    <link rel="stylesheet" href="assets/css/page-wheel.css" />
+</head>
+<body>
+    <div class="bg-deco" aria-hidden="true"></div>
+    <div class="app-shell">
+        <main class="page">
+            <p class="page-title">五一狂欢 · 幸运转盘</p>
+            <p class="page-sub">转出好礼，欢乐不停</p>
+            <div class="time-pill-wrap">
+                <div class="time-pill">活动时间：2026.05.01 — 2026.05.05</div>
+            </div>
+
+            <div class="marquee-strip">
+                <span class="dot" aria-hidden="true"></span>
+                <span class="text">恭喜用户尾号 ****628 抽中 VIP 体验卡 · 恭喜用户尾号 ****102 抽中 888 金币</span>
+            </div>
+
+            <section class="wheel-hero">
+                <div class="remain-badge">
+                    剩余抽奖次数：<span id="remainCount">3</span>
+                </div>
+            </section>
+
+            <div class="wheel-stage">
+                <div class="wheel-ring" aria-hidden="true"></div>
+                <div class="wheel-box">
+                    <div class="wheel-rotor" id="wheelRotor" role="img" aria-label="抽奖转盘，八个奖品区域">
+                        <div class="wheel-disk"></div>
+                        <div class="wheel-label wheel-label--0"><span>66<br />金币</span></div>
+                        <div class="wheel-label wheel-label--1"><span>谢谢<br />参与</span></div>
+                        <div class="wheel-label wheel-label--2"><span>限定<br />头像框</span></div>
+                        <div class="wheel-label wheel-label--3"><span>188<br />金币</span></div>
+                        <div class="wheel-label wheel-label--4"><span>VIP<br />体验</span></div>
+                        <div class="wheel-label wheel-label--5"><span>再来<br />一次</span></div>
+                        <div class="wheel-label wheel-label--6"><span>定制<br />礼包</span></div>
+                        <div class="wheel-label wheel-label--7"><span>520<br />金币</span></div>
+                    </div>
+                </div>
+                <div class="wheel-pointer" aria-hidden="true"></div>
+                <button type="button" class="wheel-hub" id="spinBtn">
+                    开始<br />抽奖
+                </button>
+            </div>
+
+            <section class="section-card">
+                <h2 class="section-card__title">奖池一览</h2>
+                <div class="prize-row" aria-label="奖品横向滑动">
+                    <div class="prize-item">
+                        <div class="pic" aria-hidden="true">🪙</div>
+                        <div class="name">海量金币</div>
+                    </div>
+                    <div class="prize-item">
+                        <div class="pic">✨</div>
+                        <div class="name">限定装扮</div>
+                    </div>
+                    <div class="prize-item">
+                        <div class="pic">👑</div>
+                        <div class="name">VIP 体验</div>
+                    </div>
+                    <div class="prize-item">
+                        <div class="pic">🎁</div>
+                        <div class="name">神秘礼包</div>
+                    </div>
+                    <div class="prize-item">
+                        <div class="pic">💎</div>
+                        <div class="name">稀有道具</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-card">
+                <h2 class="section-card__title">活动说明</h2>
+                <div class="rules-preview">
+                    <p>活动期间完成<strong>每日任务</strong>可获得额外抽奖次数；奖品将于中奖后 <strong>7 个工作日</strong>内发放。</p>
+                    <ol>
+                        <li>每位用户每日默认赠送抽奖机会（示意）。</li>
+                        <li>指针停留区域即为中奖结果（前端演示旋转，未接接口）。</li>
+                        <li>完整规则请见「规则 / 记录」页。</li>
+                    </ol>
+                </div>
+            </section>
+        </main>
+
+        <nav class="bottom-nav" aria-label="活动分页导航">
+            <a href="index.html" class="active" aria-current="page"><span class="nav-ico">🎡</span>转盘</a>
+            <a href="earn-chances.html"><span class="nav-ico">✅</span>赚次数</a>
+            <a href="rules-record.html"><span class="nav-ico">📋</span>规则 / 记录</a>
+        </nav>
+    </div>
+
+    <script>
+        (function () {
+            var rotor = document.getElementById("wheelRotor");
+            var btn = document.getElementById("spinBtn");
+            var remainEl = document.getElementById("remainCount");
+            var rotation = 0;
+            var spinning = false;
+
+            btn.addEventListener("click", function () {
+                var n = parseInt(remainEl.textContent, 10) || 0;
+                if (spinning || n <= 0) return;
+                spinning = true;
+                remainEl.textContent = String(n - 1);
+                rotation += 360 * 4 + Math.floor(Math.random() * 360);
+                rotor.style.transform = "rotate(" + rotation + "deg)";
+                window.setTimeout(function () {
+                    spinning = false;
+                }, 4200);
+            });
+        })();
+    </script>
+</body>
+</html>

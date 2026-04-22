@@ -1,0 +1,139 @@
+/* 页面二：任务赚次数 — Figma node 478-464 */
+
+.earn-summary {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.earn-summary .box {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(255, 213, 107, 0.2);
+}
+
+.earn-summary .label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.earn-summary .value {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--accent-gold);
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.task-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.task-item:first-child {
+    padding-top: 4px;
+}
+
+.task-ico {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(
+        145deg,
+        rgba(108, 92, 231, 0.45),
+        rgba(255, 107, 138, 0.35)
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.task-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.task-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.task-desc {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.task-progress {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.task-progress i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(
+        90deg,
+        var(--accent-red),
+        var(--accent-gold)
+    );
+}
+
+.task-action {
+    flex-shrink: 0;
+}
+
+.task-btn {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: none;
+    font-size: 12px;
+    font-weight: 700;
+    color: #3a2a00;
+    background: linear-gradient(
+        180deg,
+        var(--accent-gold) 0%,
+        var(--accent-gold-deep) 100%
+    );
+    box-shadow: 0 4px 12px rgba(232, 169, 40, 0.35);
+    cursor: pointer;
+}
+
+.task-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.task-btn.secondary {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--text);
+    box-shadow: none;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hint-banner {
+    margin-top: 4px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--text-muted);
+    background: rgba(255, 184, 0, 0.08);
+    border: 1px dashed rgba(255, 213, 107, 0.35);
+}

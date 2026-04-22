@@ -1,0 +1,91 @@
+/* 页面三：规则与记录 — Figma node 650-179 */
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.tab {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(0, 0, 0, 0.2);
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.tab.active {
+    color: var(--accent-gold);
+    border-color: var(--card-border);
+    background: rgba(255, 213, 107, 0.12);
+}
+
+.tab-panel {
+    display: none;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+.rule-block {
+    font-size: 12px;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.rule-block h3 {
+    font-size: 13px;
+    margin: 14px 0 8px;
+    color: var(--accent-gold);
+}
+
+.rule-block h3:first-child {
+    margin-top: 0;
+}
+
+.rule-block p {
+    margin-bottom: 8px;
+    color: var(--text-muted);
+}
+
+.record-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+}
+
+.record-table th,
+.record-table td {
+    padding: 10px 8px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.record-table th {
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.record-table td:nth-child(3) {
+    color: var(--accent-gold);
+    font-weight: 600;
+}
+
+.record-empty {
+    text-align: center;
+    padding: 36px 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.record-empty .big {
+    font-size: 40px;
+    margin-bottom: 8px;
+    opacity: 0.45;
+}
