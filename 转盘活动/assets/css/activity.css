@@ -1,0 +1,220 @@
+/* Figma 导出切片 + 遮罩转盘叠层 — 宽度基准 375 */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #050508;
+    color: #fff;
+    padding-bottom: calc(58px + env(safe-area-inset-bottom, 0));
+}
+
+/* ---------- 画布：与设计稿同宽 ---------- */
+.activity-canvas {
+    position: relative;
+    width: 100%;
+    max-width: 375px;
+    margin: 0 auto;
+    overflow-x: hidden;
+}
+
+.activity-stack {
+    position: relative;
+    width: 100%;
+}
+
+.activity-wheel-slot {
+    position: absolute;
+    left: var(--wheel-cx);
+    top: var(--wheel-cy);
+    transform: translate(-50%, -50%);
+    width: var(--wheel-w);
+    aspect-ratio: 1;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.activity-wheel-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transform-origin: 50% 50%;
+    transition: transform 4s cubic-bezier(0.12, 0.85, 0.22, 1);
+    filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.22));
+}
+
+.activity-sheet {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    vertical-align: top;
+    z-index: 2;
+    pointer-events: auto;
+    -webkit-mask-image: radial-gradient(
+        circle at var(--wheel-cx) var(--wheel-cy),
+        transparent calc(var(--hole-r) - 0.25px),
+        #000 calc(var(--hole-r) + 1.25px)
+    );
+    mask-image: radial-gradient(
+        circle at var(--wheel-cx) var(--wheel-cy),
+        transparent calc(var(--hole-r) - 0.25px),
+        #000 calc(var(--hole-r) + 1.25px)
+    );
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+
+.activity-wheel-hit {
+    position: absolute;
+    left: var(--wheel-cx);
+    top: var(--wheel-cy);
+    transform: translate(-50%, -50%);
+    width: var(--wheel-w);
+    aspect-ratio: 1;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    z-index: 4;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.activity-wheel-hit:focus-visible {
+    outline: 2px solid rgba(255, 213, 107, 0.75);
+    outline-offset: 3px;
+}
+
+.activity-wheel-hit:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+/* ---------- 底部主题切换 ---------- */
+.theme-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-width: 430px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    justify-content: stretch;
+    align-items: stretch;
+    padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0));
+    background: linear-gradient(
+        180deg,
+        rgba(8, 6, 14, 0.78),
+        rgba(8, 6, 14, 0.96)
+    );
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    z-index: 50;
+}
+
+.theme-bar a {
+    flex: 1;
+    text-align: center;
+    padding: 8px 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.55);
+    text-decoration: none;
+    border-radius: 10px;
+}
+
+.theme-bar a.current {
+    color: #ffd56b;
+    background: rgba(255, 213, 107, 0.12);
+}
+
+/* ---------- 抽奖结果 ---------- */
+.toast-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.toast-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.toast-panel {
+    width: 100%;
+    max-width: 300px;
+    padding: 22px 20px 18px;
+    border-radius: 16px;
+    background: linear-gradient(165deg, #2a1828 0%, #1a1020 100%);
+    border: 1px solid rgba(255, 213, 107, 0.35);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+    text-align: center;
+}
+
+.toast-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.toast-prize {
+    font-size: 22px;
+    font-weight: 800;
+    color: #ffd56b;
+    margin-bottom: 14px;
+    line-height: 1.35;
+}
+
+.toast-meta {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: 16px;
+}
+
+.toast-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.toast-actions button {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: none;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.toast-actions .btn-primary {
+    background: linear-gradient(180deg, #ffd56b 0%, #e8a928 100%);
+    color: #3a2100;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .activity-wheel-img {
+        transition-duration: 0.01ms;
+    }
+}

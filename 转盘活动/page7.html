@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!--
+  Figma Frame「抽奖页面7」650:179
+  https://www.figma.com/design/EuIvIA5mGrRXUS7A164GdB/-?node-id=650-179
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0,viewport-fit=cover" />
+    <title>抽奖页面 7 · 五一活动</title>
+    <link rel="stylesheet" href="assets/css/activity.css" />
+    <style>
+        :root {
+            --wheel-cx: 49.7333%;
+            --wheel-cy: 25.8157%;
+            --hole-r: 157.5px;
+            --wheel-w: 84%;
+        }
+    </style>
+</head>
+<body>
+    <main class="activity-stack">
+        <div class="activity-canvas">
+            <div class="activity-wheel-slot" aria-hidden="true">
+                <img
+                    id="wheelImg"
+                    class="activity-wheel-img"
+                    src="assets/images/figma/page7-wheel.png"
+                    alt=""
+                    width="630"
+                    height="630"
+                    decoding="async"
+                />
+            </div>
+            <img
+                class="activity-sheet"
+                src="assets/images/figma/page7-full.png"
+                alt="抽奖页面7"
+                width="750"
+                height="4164"
+                decoding="async"
+                fetchpriority="high"
+            />
+            <button
+                type="button"
+                class="activity-wheel-hit"
+                id="spinBtn"
+                data-remaining="5"
+                aria-label="免费抽奖"
+            ></button>
+        </div>
+    </main>
+
+    <nav class="theme-bar" aria-label="主题切换">
+        <a href="soutong.html">搜同</a>
+        <a href="gtv.html">GTV</a>
+        <a href="page7.html" class="current" aria-current="page">抽奖页7</a>
+    </nav>
+
+    <div class="toast-backdrop" id="toastBackdrop" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="toast-panel">
+            <div class="toast-title">抽奖结果（演示）</div>
+            <div class="toast-prize" id="toastPrize"></div>
+            <div class="toast-meta" id="toastRemain"></div>
+            <div class="toast-actions">
+                <button type="button" class="btn-primary" id="toastClose">知道了</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.__ACTIVITY_PRIZES__ = [
+            "8888 金币",
+            "永久 VIP",
+            "VIP 7 天",
+            "8 金币",
+            "金币奖池暴击",
+            "限定实物周边",
+            "谢谢参与",
+            "免费次数 +1"
+        ];
+    </script>
+    <script src="assets/js/activity.js"></script>
+</body>
+</html>
